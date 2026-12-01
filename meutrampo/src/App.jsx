@@ -32,7 +32,7 @@ const App = () => {
         <Route path="/page" element={<LandingPage />} />
         
         {/* Rota dinâmica para perfis - DEVE VIR ANTES de rotas específicas */}
-        <Route path="/portfolio/:meutrampoURL" element={<PortfolioBase />} />
+        <Route path="/portfolio/:fullName" element={<PortfolioBase />} />
         
         {/* Rotas protegidas */}
         {token && (

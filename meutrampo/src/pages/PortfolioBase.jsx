@@ -223,7 +223,7 @@ const PortfolioBase = () => {
             </div>
 
             <footer className="portfolio-footer">
-                © 2025 meu trampo
+                © 2026 meu trampo
             </footer>
         </div>
     );

@@ -1153,16 +1153,31 @@ hr {
 }
 
 .phoneGaleriaCarrossel {
-  display: flex;
-  flex-direction: row;
-  gap: 6px;
-  overflow-x: auto;
-  padding-bottom: 4px;
-  scrollbar-width: none;
+    display: flex;
+    flex-direction: row;
+    gap: 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 4px;
+    scrollbar-width: none; /* sem barra visível no preview */
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
 }
 
 .phoneGaleriaCarrossel::-webkit-scrollbar {
-  display: none;
+    display: none;
+}
+
+.phoneGaleriaItemCarrossel {
+    flex: 0 0 auto;
+    width: 90px;
+    height: 60px;
+    border-radius: 8px;
+    background-size: cover;
+    background-position: center;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    min-width: 90px;
+    max-width: 90px;
 }
 
 .phoneGaleriaItemCarrossel {
@@ -2502,20 +2517,52 @@ hr {
 .portfolio-galeria-carrossel {
     display: flex;
     flex-direction: row;
-    gap: 6px;
+    gap: 8px;
     overflow-x: auto;
-    padding-bottom: 4px;
-    scrollbar-width: none;
+    overflow-y: hidden;
+    padding-bottom: 8px;
+    scrollbar-width: thin; /* ou 'none' se não quiser barra */
+    scrollbar-color: rgba(255, 255, 255, 0.4) transparent;
+    -webkit-overflow-scrolling: touch; /* scroll suave no iOS */
+    scroll-behavior: smooth;
 }
 
+/* Barra de rolagem customizada (Chrome/Safari/Edge) */
 .portfolio-galeria-carrossel::-webkit-scrollbar {
-    display: none;
+    height: 6px;
+}
+
+.portfolio-galeria-carrossel::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.portfolio-galeria-carrossel::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 100px;
+}
+
+.portfolio-galeria-carrossel::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.6);
+}
+
+/* Item */
+.portfolio-galeria-item {
+    flex: 0 0 auto;       /* não encolhe, mantém o tamanho */
+    width: 180px;
+    height: 180px;
+    border-radius: 8px;
+    background-size: cover;
+    background-position: center;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    /* Garante que o item não quebre o layout */
+    min-width: 180px;
+    max-width: 180px;
 }
 
 .portfolio-galeria-item {
     flex: 0 0 auto;
-    width: 120px;
-    height: 80px;
+    width: 180px;
+    height: 180px;
     border-radius: 8px;
     background-size: cover;
     background-position: center;
