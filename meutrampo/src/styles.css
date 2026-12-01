@@ -507,24 +507,6 @@ hr {
     color: #CC6589;
 }
 
-.configAvatarOverlay {
-    position: absolute;
-    inset: 0;
-    border-radius: 16px;
-    background: rgba(0, 0, 0, 0.4);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    opacity: 0;
-    transition: opacity 0.2s;
-    font-size: 1.1rem;
-}
-
-.configAvatar:hover .configAvatarOverlay {
-    opacity: 1;
-}
-
 .configAvatarInfo {
     flex: 1;
 }
@@ -614,15 +596,123 @@ hr {
     padding: 6px;
 }
 
-.btnCor {
+.btnCorPreta {
     all: unset;
     display: flex;
+    align-items: center;
+    justify-content: center;
     height: 2.5em;
     width: 2.5em;
-    background-color: #B21950;
+    background-color: #000000;
     border-radius: 8px;
-    border: none;
+    border: 2px solid transparent;
     cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    box-sizing: border-box;
+}
+
+.btnCorPreta:hover {
+    transform: scale(1.12);
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.3);
+}
+
+.btnCorCinza {
+    all: unset;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.5em;
+    width: 2.5em;
+    background-color: #94A3B8;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    box-sizing: border-box;
+}
+
+.btnCorCinza:hover {
+    transform: scale(1.12);
+    box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.5);
+}
+
+.btnCorBranca {
+    all: unset;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.5em;
+    width: 2.5em;
+    background-color: #f8f8f8;
+    border-radius: 8px;
+    border: 1px solid #979797;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    box-sizing: border-box;
+}
+
+.btnCorBranca:hover {
+    transform: scale(1.12);
+    box-shadow: 0 0 0 3px rgba(151, 151, 151, 0.4);
+}
+
+.btnCorSelecionado {
+    transform: scale(1.08);
+
+}
+
+.btnCorPreta.btnCorSelecionado:hover,
+.btnCorCinza.btnCorSelecionado:hover,
+.btnCorBranca.btnCorSelecionado:hover {
+    box-shadow: 0 0 0 3px #B21950;
+}
+
+.checkBranco {
+    color: #FFFFFF;
+    font-size: 1.1em;
+    font-weight: 700;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.checkPreto {
+    color: #000000;
+    font-size: 1.1em;
+    font-weight: 700;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.btnCorInput {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    height: 3em;
+    width: 3em;
+    background: none;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    padding: 0;
+}
+
+.btnCorInput::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+.btnCorInput::-webkit-color-swatch {
+    border: none;
+    border-radius: 8px;
+}
+
+.btnCorInput::-moz-color-swatch {
+    border: none;
+    border-radius: 8px;
+}
+
+.btnCorInput:hover {
+    transform: scale(1.12);
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.3);
 }
 
 .btnCorWrapper {
@@ -704,6 +794,27 @@ hr {
 
 .configBioCounter.over {
     color: #E11D48;
+}
+
+.configProfileBtnConfirm{
+    border: none;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0 12px;
+    transition: background 0.2s;
+    flex-shrink: 0;
+    font-family: inherit;
+    background: #10B981;
+    color: #FFFFFF;
+    height: 3em;
+    width: 3em;
+    align-self: flex-end;
+}
+
+.configProfileBtnConfirm:hover {
+    background: #059669;
 }
 
 /* ============================================
@@ -854,6 +965,7 @@ hr {
 }
 
 /* Linha de adição de links */
+
 .configLinkComponent {
     display: flex;
     flex-direction: row;
@@ -863,15 +975,6 @@ hr {
     flex-wrap: wrap;
 }
 
-.configLinkComponent h7 {
-    font-family: "Plus Jakarta Sans", sans-serif;
-    color: #64748B;
-    font-size: 10px;
-    margin-inline: 8px;
-    display: block;
-    margin-bottom: 2px;
-}
-
 .configLinkField {
     flex: 1 1 0;
     min-width: 0;
@@ -879,118 +982,43 @@ hr {
     flex-direction: column;
 }
 
-.configLinkText {
-    display: flex;
-    align-items: center;
-    flex: 1 1 auto;        /* preenche o espaço disponível */
-    width: 100%;           /* em layouts empilhados, ocupa 100% */
-    min-width: 0;          /* evita overflow em flex */
-    height: 40px;
+.configLabel {
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748B;
     font-family: "Plus Jakarta Sans", sans-serif;
-    background-color: #FFFFFF;
+}
+
+.configLinkInput {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.75rem;
+    padding: 8px 10px;
+    border: 1px solid #FBCFE8;
+    border-radius: 8px;
     color: #475569;
-    border: 2px solid #FBCFE8;
-    border-radius: 10px;
-    padding-inline: 12px;
-    font-size: 14px;
-    font-weight: 500;
-    margin-inline: 5px;
+    font-family: monospace;
+    outline: none;
+    transition: border-color 0.2s;
     box-sizing: border-box;
 }
 
-.configLinkText::placeholder {
-    color: #94A3B8;
-    font-weight: 300;
-}
-
-.configLinkIcon {
-    all: unset;
+.configLinkBtnConfirm {
+    border: none;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
     cursor: pointer;
-    align-self: flex-end;
-    background-color: #FDF2F8;
-    border: 1px solid #FBCFE8;
-    border-radius: 12px;
-    height: 44px;
-    width: 44px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    padding: 0 12px;
+    transition: background 0.2s;
     flex-shrink: 0;
-}
-
-.configLinkIcon img {
-    height: 18px;
-    width: 18px;
-}
-
-.configAdicionarLinkBtn {
-    all: unset;
-    cursor: pointer;
-    height: 44px;
-    width: 44px;
-    align-self: flex-end;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #CC6589;
-    border-radius: 10px;
-    flex-shrink: 0;
-}
-
-.configAdicionarLinkBtn img {
-    height: 24px;
-    width: 24px;
-}
-
-.containerConfigLinkBtn {
-    display: flex;
-    align-items: center;
-    flex-direction: row;
-}
-
-.horizontalDivider {
-    width: 90%;
-    height: 2px;
-    background-color: #FBCFE8;
-    opacity: 0.8;
-    margin: 4px auto;
-    border-radius: 100px;
-}
-
-/* Lista de links exibidos */
-.containerLinkDisplay {
-    all: unset;
-    display: flex;
-    align-items: center;
-    align-self: center;
-    margin-inline: 8px;
-    margin-block: 8px;
-    flex-direction: row;
-    flex: 1 1 0;
-    min-width: 0;
-}
-
-ul {
-    all: unset;
-    list-style-type: none;
-}
-
-.configDeletarLink {
-    width: 60px;
-    height: 50px;
-    align-self: center;
-    background-color: #CC6589;
-    border-radius: 10px;
-    border-width: 0;
-    margin-inline: 5px;
-}
-
-.containerDeleteLinkBtn {
-    display: flex;
-    align-items: center;
-    flex-direction: row;
-    border-width: 0;
-    background-color: rgba(10, 23, 55, 0);
+    font-family: inherit;
+    background: #10B981;
+    color: #FFFFFF;
+    height: 3em;
+    width: 3em;
 }
 
 /* ============================================
@@ -1007,7 +1035,7 @@ ul {
 @media (min-width: 1024px) {
     .configPreview {
         position: sticky;
-        top: 96px;
+        top: 16px;
     }
 }
 
@@ -1035,6 +1063,7 @@ ul {
     border: 1px solid rgba(255, 255, 255, 0.2);
     overflow-y: auto;
     scrollbar-width: none;
+    transition: background 0.3s ease;
 }
 
 .phoneFrame::-webkit-scrollbar {
@@ -1105,6 +1134,125 @@ ul {
     flex-direction: column;
     gap: 8px;
     padding-top: 8px;
+}
+
+.phoneBlocks {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 4px;
+}
+
+.phoneBlockHeading {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.95);
+    margin: 0 0 6px 2px;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    letter-spacing: 0.02em;
+}
+
+.phoneGaleriaCarrossel {
+  display: flex;
+  flex-direction: row;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+
+.phoneGaleriaCarrossel::-webkit-scrollbar {
+  display: none;
+}
+
+.phoneGaleriaItemCarrossel {
+  flex: 0 0 auto;
+  width: 90px;
+  height: 60px;
+  border-radius: 8px;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.phoneGaleriaBlock {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 14px;
+    padding: 10px;
+}
+
+.phoneGaleriaContainer {
+    display: flex;
+    flex-direction: row;
+}
+
+.phoneGaleriaItem {
+    position: relative;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    padding: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.phoneGaleriaLabel {
+    font-size: 0.58rem;
+    font-weight: 600;
+    color: #FFFFFF;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 2px 4px;
+    border-radius: 4px;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.phoneVideoBlock {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 14px;
+    padding: 10px;
+}
+
+.phoneVideoPlayer {
+    width: 100%;
+    height: 120px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: none;
+}
+
+.phoneVideoThumb {
+    height: 100px;
+    background: #0F172A;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.phoneVideoPlayBtn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.phoneVideoPlayBtn svg {
+    width: 16px;
+    height: 16px;
+    color: #FFFFFF;
+    transform: translateX(1px);
 }
 
 .phoneLink {
@@ -1780,6 +1928,78 @@ ul {
     padding: 3px 8px;
     border-radius: 6px;
     font-family: "Plus Jakarta Sans", sans-serif;
+    transition: background 0.2s, color 0.2s, border 0.2s;
+}
+
+.configBlockTag.desativado {
+    background: #FEE2E2;
+    color: #DC2626;
+    border: 1px solid #FECACA;
+}
+
+/* Switch ON/OFF */
+.configSwitch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: 38px;
+    height: 22px;
+    margin-left: 4px;
+    cursor: pointer;
+    user-select: none;
+    flex-shrink: 0;
+}
+
+.configSwitch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+}
+
+.configSwitchSlider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #CBD5E1;
+    transition: 0.25s ease;
+    border-radius: 20px;
+}
+
+.configSwitchSlider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 3px;
+    bottom: 3px;
+    background-color: #FFFFFF;
+    transition: 0.25s ease;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.configSwitch input:checked + .configSwitchSlider {
+    background-color: #10B981; /* Verde do botão de confirmar */
+}
+
+.configSwitch input:checked + .configSwitchSlider:before {
+    transform: translateX(16px);
+}
+
+.configBlockCard.dragging {
+    opacity: 0.45;
+    border: 2px dashed #B21950;
+    transform: scale(0.99);
+}
+
+.configBlockBtn:disabled {
+    opacity: 0.25;
+    cursor: not-allowed;
+    pointer-events: none;
 }
 
 .configBlockActions {
@@ -1827,6 +2047,52 @@ ul {
 /* ============================================
    BLOCO GALERIA
    ============================================ */
+
+.configGaleriaInputRow {
+    display: flex;
+    gap: 8px;
+}
+
+.configGaleriaInput {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.75rem;
+    padding: 8px 10px;
+    border: 1px solid #FBCFE8;
+    border-radius: 8px;
+    color: #475569;
+    font-family: monospace;
+    outline: none;
+    transition: border-color 0.2s;
+    box-sizing: border-box;
+}
+
+.configGaleriaInput:focus {
+    border-color: #CC6589;
+}
+
+.configGaleriaDiv {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+}
+
+.configGaleriaBtnConfirm {
+    border: none;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0 12px;
+    transition: background 0.2s;
+    flex-shrink: 0;
+    font-family: inherit;
+    background: #10B981;
+    color: #FFFFFF;
+    height: 3em;
+    width: 3em;
+    align-self: flex-end;
+}
 
 .configGaleriaGrid {
     display: grid;
@@ -1923,6 +2189,50 @@ ul {
     font-family: "Plus Jakarta Sans", sans-serif;
 }
 
+/* Carrossel horizontal das imagens em edição */
+.configGaleriaCarrossel {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scroll-behavior: smooth;
+}
+
+.configGaleriaCarrossel::-webkit-scrollbar {
+  height: 6px;
+}
+
+.configGaleriaCarrossel::-webkit-scrollbar-track {
+  background: #FDF2F6;
+  border-radius: 100px;
+}
+
+.configGaleriaCarrossel::-webkit-scrollbar-thumb {
+  background: #FBCFE8;
+  border-radius: 100px;
+}
+
+.configGaleriaCarrossel::-webkit-scrollbar-thumb:hover {
+  background: #CC6589;
+}
+
+/* Botão de adicionar (carrossel) */
+.configGaleriaCarrossel .configGaleriaAdd {
+  flex: 0 0 100px;
+  height: 80px;
+}
+
+/* Item do carrossel */
+.configGaleriaCarrossel .configGaleriaItem {
+  flex: 0 0 auto;
+  width: 100px;
+  height: 80px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
 /* ============================================
    BLOCO VÍDEO
    ============================================ */
@@ -1941,7 +2251,7 @@ ul {
 }
 
 .configVideoPreview {
-    height: 96px;
+    height: 126px;
     border-radius: 12px;
     background: #0F172A;
     color: #FFFFFF;
@@ -1985,15 +2295,6 @@ ul {
     gap: 6px;
 }
 
-.configVideoLabel {
-    font-size: 0.6rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: #64748B;
-    font-family: "Plus Jakarta Sans", sans-serif;
-}
-
 .configVideoInputRow {
     display: flex;
     gap: 8px;
@@ -2017,8 +2318,7 @@ ul {
     border-color: #CC6589;
 }
 
-.configVideoBtnConfirm,
-.configVideoBtnClear {
+.configVideoBtnConfirm{
     border: none;
     border-radius: 8px;
     font-size: 0.75rem;
@@ -2028,9 +2328,6 @@ ul {
     transition: background 0.2s;
     flex-shrink: 0;
     font-family: inherit;
-}
-
-.configVideoBtnConfirm {
     background: #10B981;
     color: #FFFFFF;
 }
@@ -2039,18 +2336,279 @@ ul {
     background: #059669;
 }
 
-.configVideoBtnClear {
-    background: #FEF2F2;
-    color: #E11D48;
-}
-
-.configVideoBtnClear:hover {
-    background: #FEE2E2;
-}
-
 .configVideoHint {
     font-size: 0.65rem;
     color: #94A3B8;
     margin: 0;
     font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.containerVideoBtnConfirm {
+    display: flex;
+    align-self: flex-end;
+}
+
+/* ============================================
+   PORTFÓLIO PÚBLICO — TELA CHEIA
+   ============================================ */
+
+/* Wrapper principal */
+.portfolio-screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 40px 16px 20px;
+    overflow-x: hidden;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.portfolio-content {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex: 1;
+}
+
+/* ============================================
+   PERFIL (avatar, nome, bio)
+   ============================================ */
+
+.portfolio-profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+    position: relative;
+    z-index: 2;
+    padding-top: 4px;
+}
+
+.portfolio-avatar {
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.4rem;
+    color: #FFFFFF;
+    border: 3px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+}
+
+.portfolio-avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.portfolio-nome {
+    margin: 4px 0 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.portfolio-bio {
+    font-size: 0.78rem;
+    max-width: 320px;
+    line-height: 1.4;
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* ============================================
+   BLOCOS
+   ============================================ */
+
+.portfolio-blocks {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 4px;
+}
+
+/* Título de bloco (galeria, vídeo) */
+.portfolio-block-heading {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.95);
+    margin: 0 0 6px 2px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: 0.02em;
+}
+
+/* Placeholder quando não há blocos */
+.portfolio-placeholder {
+    text-align: center;
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.7);
+    padding: 14px;
+    border: 1px dashed rgba(255, 255, 255, 0.4);
+    border-radius: 10px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* ============================================
+   BLOCO: LINK
+   ============================================ */
+
+.portfolio-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.portfolio-link:hover {
+    transform: translateY(-1px);
+}
+
+.portfolio-link svg {
+    width: 14px;
+    height: 14px;
+    opacity: 0.5;
+    flex-shrink: 0;
+}
+
+/* ============================================
+   BLOCO: GALERIA
+   ============================================ */
+
+.portfolio-galeria-block {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 14px;
+    padding: 10px;
+}
+
+.portfolio-galeria-carrossel {
+    display: flex;
+    flex-direction: row;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+}
+
+.portfolio-galeria-carrossel::-webkit-scrollbar {
+    display: none;
+}
+
+.portfolio-galeria-item {
+    flex: 0 0 auto;
+    width: 120px;
+    height: 80px;
+    border-radius: 8px;
+    background-size: cover;
+    background-position: center;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.portfolio-galeria-vazia {
+    font-size: 0.65rem;
+    color: rgba(255, 255, 255, 0.7);
+    padding: 8px 0;
+    text-align: center;
+    width: 100%;
+}
+
+/* ============================================
+   BLOCO: VÍDEO
+   ============================================ */
+
+.portfolio-video-block {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 14px;
+    padding: 10px;
+}
+
+.portfolio-video-player {
+    width: 100%;
+    height: 180px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: none;
+}
+
+.portfolio-video-thumb {
+    height: 160px;
+    background: #0F172A;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.portfolio-video-play-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.portfolio-video-play-btn svg {
+    width: 18px;
+    height: 18px;
+    color: #FFFFFF;
+    transform: translateX(1px);
+}
+
+/* ============================================
+   FOOTER E NOT FOUND
+   ============================================ */
+
+.portfolio-footer {
+    text-align: center;
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.6);
+    padding: 16px 0 8px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.portfolio-not-found {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 24px;
+    background: #fbf5f7;
+    text-align: center;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.portfolio-not-found h1 {
+    font-size: 1.5rem;
+    color: #1e293b;
+    margin: 0;
+}
+
+.portfolio-not-found p {
+    font-size: 0.85rem;
+    color: #64748B;
+    margin: 0;
 }
