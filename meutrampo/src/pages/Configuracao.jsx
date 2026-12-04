@@ -664,6 +664,15 @@ const Configuracao = ({ token }) => {
     alert('Link copiado para a área de transferência!');
   };
 
+  const visualizarPortfolio = () => {
+  if (!perfil.meutrampoURL) {
+    alert('Defina seu meutrampo URL antes de visualizar o portfólio.');
+    return;
+  }
+  // Ajuste o prefixo conforme sua rota real
+  window.open(`/portfolio/${perfil.meutrampoURL}`, '_blank', 'noopener,noreferrer');
+};
+
   return (
     <div className="backgroundConfig">
 
@@ -688,7 +697,7 @@ const Configuracao = ({ token }) => {
         </div>
 
         <div className="headerConfigRight">
-          <button className="btnViewLog" type="button">
+          <button className="btnViewLog" type="button" onClick={visualizarPortfolio}>
             <span>Visualizar portfolio</span>
             <img src={newwindow} alt="Visualizar portfolio" />
           </button>
