@@ -573,6 +573,8 @@ hr {
 .configCoresRow {
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
+    gap: 16px;
     justify-content: space-between;
     padding: 14px;
     border-radius: 12px;
@@ -580,10 +582,20 @@ hr {
     border: 1px solid #FCE7F0; 
 }
 
+.configCoresRow > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1 1 auto;            /* cresce e encolhe conforme necessário */
+    min-width: 140px;          /* largura mínima para não esmagar os botões */
+}
+
 .configCoresRow h3 {
-    font-size: 14px;
+    font-size: 0.75rem;
     color: #1e293b;
     font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 600;
+    margin: 0;
 }
 
 .containerCor {
@@ -594,6 +606,7 @@ hr {
     gap: 6px;
     border-radius: 8px;
     padding: 6px;
+    flex-wrap: wrap;
 }
 
 .btnCorPreta {
@@ -737,6 +750,93 @@ hr {
     cursor: pointer;
     background: none;
     padding: 0;
+}
+
+/* ============================================
+   AJUSTES PARA TELAS MÉDIAS (tablets)
+   ============================================ */
+
+@media (max-width: 1024px) {
+    .configCoresRow {
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .configCoresRow > div {
+        min-width: 120px;
+    }
+
+    .btnCorPreta,
+    .btnCorCinza,
+    .btnCorBranca,
+    .btnCorInput {
+        height: 2em;
+        width: 2em;
+    }
+}
+
+/* ============================================
+   AJUSTES PARA TELAS PEQUENAS (celulares)
+   ============================================ */
+
+@media (max-width: 768px) {
+    .configCoresRow {
+        flex-direction: column;  /* empilha os grupos verticalmente */
+        gap: 14px;
+        padding: 12px;
+    }
+
+    .configCoresRow > div {
+        flex-direction: row;     /* título e botões na mesma linha */
+        align-items: center;
+        justify-content: space-between;
+        min-width: 0;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .configCoresRow h3 {
+        flex: 1 1 auto;
+        font-size: 0.8rem;
+    }
+
+    .containerCor {
+        flex-shrink: 0;
+    }
+}
+
+/* ============================================
+   AJUSTES PARA TELAS MUITO PEQUENAS (max 380px)
+   ============================================ */
+
+@media (max-width: 380px) {
+    .configCoresRow {
+        padding: 10px;
+        gap: 12px;
+    }
+
+    .configCoresRow h3 {
+        font-size: 0.72rem;
+    }
+
+    .configCoresRow > div {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    .btnCorPreta,
+    .btnCorCinza,
+    .btnCorBranca,
+    .btnCorInput {
+        height: 1.9em;
+        width: 1.9em;
+    }
+
+    .containerCor {
+        padding: 5px;
+        gap: 5px;
+    }
 }
 
 /* ============================================
@@ -2794,4 +2894,435 @@ hr {
 .portfolio-brand-cta svg {
     width: 12px;
     height: 12px;
+}
+
+/* ============================================
+   AJUSTES DE RESPONSIVIDADE – LOGIN/CADASTRO
+   ============================================ */
+
+/* Tela principal – evita que o conteúdo seja cortado em telas muito baixas */
+.auth-screen {
+    padding: 12px;
+    overflow-y: auto;
+}
+
+/* Cartão principal – ajusta padding em telas pequenas */
+.auth-card {
+    border-radius: 16px;
+}
+
+.auth-form-side {
+    padding: 20px 16px;
+}
+
+/* Header – reduz margens no mobile */
+.auth-header {
+    padding: 8px 0;
+}
+
+.auth-brand {
+    font-size: 1.8rem;
+}
+
+.auth-tagline {
+    font-size: 0.78rem;
+    margin-top: 4px;
+}
+
+/* Abas – mantém confortáveis em telas pequenas */
+.auth-tabs {
+    margin-bottom: 16px;
+}
+
+.auth-tab {
+    padding: 8px;
+    font-size: 0.8rem;
+}
+
+/* Campos – menos padding em telas pequenas */
+.auth-form {
+    gap: 12px;
+}
+
+.auth-input {
+    padding: 9px 12px;
+    font-size: 0.85rem;
+}
+
+.auth-submit {
+    padding: 11px 16px;
+    font-size: 0.85rem;
+}
+
+/* Slug preview */
+.auth-slug-preview {
+    margin-top: 6px;
+    font-size: 0.7rem;
+    color: #64748b;
+    line-height: 1.4;
+    word-break: break-all;
+}
+
+.auth-slug-preview strong {
+    color: #c84b7c;
+    font-weight: 700;
+}
+
+/* Ajustes para telas muito pequenas (max-width: 380px) */
+@media (max-width: 380px) {
+    .auth-brand {
+        font-size: 1.5rem;
+    }
+
+    .auth-tagline {
+        font-size: 0.72rem;
+    }
+
+    .auth-form-side {
+        padding: 16px 12px;
+    }
+
+    .auth-input,
+    .auth-submit {
+        font-size: 0.8rem;
+    }
+
+    .auth-prefix {
+        font-size: 0.65rem;
+        padding: 0 8px;
+    }
+
+    .auth-slug-preview {
+        font-size: 0.65rem;
+    }
+}
+
+/* Ajuste para telas com altura reduzida (landscape mobile) */
+@media (max-height: 600px) {
+    .auth-header {
+        padding: 4px 0;
+    }
+
+    .auth-brand {
+        font-size: 1.5rem;
+    }
+
+    .auth-tagline {
+        display: none; /* esconde o subtítulo para economizar espaço */
+    }
+
+    .auth-main {
+        padding: 8px;
+    }
+}
+
+/* ============================================
+   HEADER CONFIGURAÇÃO – RESPONSIVO
+   ============================================ */
+
+.headerConfig {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #FFFFFF;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+/* Lado esquerdo – logo + URL */
+.headerConfigLeft {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    min-width: 0; /* permite encolher */
+}
+
+/* Logo e texto */
+.containerConfigLeftLogo {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    height: 52px;
+    padding: 0 16px;
+    border-radius: 10px;
+    background-color: #CC6589;
+    flex-shrink: 0;
+}
+
+.containerConfigLeftLogo img {
+    height: 2em;
+    width: auto;
+}
+
+.containerConfigLeftText h2 {
+    font-family: "Prompt", sans-serif;
+    color: #FFFFFF;
+    font-size: 1rem;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.containerConfigLeftText h3 {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 300;
+    color: #FFFFFF;
+    font-size: 0.6rem;
+    letter-spacing: 0.5px;
+    margin: 1px 0 0 0;
+}
+
+/* URL do portfólio */
+.containerConfigLeftUrl {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2px;
+    background-color: #FDF2F8;
+    border: 1px solid #FCE7F3;
+    border-radius: 9999px;
+    padding: 6px 12px;
+    min-width: 0;          /* permite encolher */
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.containerConfigLeftUrl p {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 300;
+    color: #94A3B8;
+    font-size: 0.75rem;
+    margin: 0 4px 0 0;
+    white-space: nowrap;
+}
+
+.containerConfigLeftUrl span {
+    color: #B21950;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 600;
+    font-size: 0.8rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 140px;
+}
+
+.containerConfigLeftUrl button {
+    all: unset;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: 6px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background-color: #FFFFFF;
+    border: 1px solid #FBCFE8;
+    transition: background 0.2s;
+    flex-shrink: 0;
+}
+
+.containerConfigLeftUrl button:hover {
+    background-color: #FCE7F0;
+}
+
+.containerConfigLeftUrl button img {
+    height: 14px;
+    width: 14px;
+}
+
+.containerConfigLeftUrl button span {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #B21950;
+}
+
+/* Lado direito – botões de ação */
+.headerConfigRight {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+}
+
+.btnViewLog {
+    all: unset;
+    cursor: pointer;
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background-color: #FFF1F2;
+    border: 2px solid #FECDD3;
+    border-radius: 10px;
+    padding: 8px 12px;
+    transition: background 0.2s;
+}
+
+.btnViewLog:hover {
+    background-color: #FFE4E6;
+}
+
+.btnViewLog span {
+    color: #BE123C;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 600;
+    font-size: 0.75rem;
+    white-space: nowrap;
+}
+
+.btnViewLog img {
+    height: 14px;
+    width: 14px;
+    flex-shrink: 0;
+}
+
+/* ============================================
+   AJUSTES PARA TELAS MÉDIAS (tablets)
+   ============================================ */
+
+@media (max-width: 1024px) {
+    .headerConfig {
+        padding: 10px 12px;
+    }
+
+    .containerConfigLeftLogo {
+        height: 46px;
+        padding: 0 12px;
+        gap: 8px;
+    }
+
+    .containerConfigLeftLogo img {
+        height: 1.8em;
+    }
+
+    .containerConfigLeftText h2 {
+        font-size: 0.9rem;
+    }
+
+    .containerConfigLeftText h3 {
+        font-size: 0.55rem;
+    }
+
+    .containerConfigLeftUrl {
+        padding: 5px 10px;
+    }
+
+    .btnViewLog {
+        padding: 6px 10px;
+    }
+
+    .btnViewLog span {
+        font-size: 0.7rem;
+    }
+}
+
+/* ============================================
+   AJUSTES PARA TELAS PEQUENAS (celulares)
+   ============================================ */
+
+@media (max-width: 768px) {
+    .headerConfig {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px;
+        gap: 10px;
+    }
+
+    .headerConfigLeft {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .containerConfigLeftLogo {
+        align-self: flex-start;
+        height: 44px;
+        padding: 0 12px;
+    }
+
+    .containerConfigLeftUrl {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .containerConfigLeftUrl span {
+        max-width: none;
+        flex: 1;
+    }
+
+    .headerConfigRight {
+        justify-content: flex-end;
+        gap: 6px;
+    }
+
+    .btnViewLog {
+        flex: 1;
+        justify-content: center;
+        padding: 8px 6px;
+    }
+
+    .btnViewLog span {
+        font-size: 0.7rem;
+    }
+}
+
+/* ============================================
+   AJUSTES PARA TELAS MUITO PEQUENAS (max 380px)
+   ============================================ */
+
+@media (max-width: 380px) {
+    .containerConfigLeftLogo {
+        height: 40px;
+        padding: 0 10px;
+        gap: 6px;
+    }
+
+    .containerConfigLeftLogo img {
+        height: 1.6em;
+    }
+
+    .containerConfigLeftText h2 {
+        font-size: 0.85rem;
+    }
+
+    .containerConfigLeftText h3 {
+        font-size: 0.5rem;
+    }
+
+    .containerConfigLeftUrl {
+        padding: 4px 8px;
+    }
+
+    .containerConfigLeftUrl p {
+        font-size: 0.65rem;
+    }
+
+    .containerConfigLeftUrl span {
+        font-size: 0.72rem;
+    }
+
+    .containerConfigLeftUrl button span {
+        display: none; /* esconde o texto "Copiar", deixa só o ícone */
+    }
+
+    .btnViewLog span {
+        font-size: 0.65rem;
+    }
+
+    .btnViewLog img {
+        height: 12px;
+        width: 12px;
+    }
 }

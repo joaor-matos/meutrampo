@@ -73,26 +73,40 @@ const Login_Cadastro = ({ setToken }) => {
   }
 
   const handleSubmitCadastro = async (e) => {
-    e.preventDefault();
-    if (!isValidUsername(formDataCadastro.fullName)) {
-      alert('Este nome de usuário não está disponível. Escolha outro.');
-      return;
-    }
-    const { error } = await supabase.auth.signUp({
-      email: formDataCadastro.email,
-      password: formDataCadastro.senha,
-      options: {
-        data: { fullName: formDataCadastro.fullName }
+  e.preventDefault();
+
+  const meutrampoURL = gerarMeutrampoURL(formDataCadastro.fullName);
+
+  // Valida se o slug tem tamanho mínimo (3 caracteres)
+  if (meutrampoURL.length < 3) {
+    alert('O nome de usuário deve ter pelo menos 3 caracteres válidos.');
+    return;
+  }
+
+  if (!isValidUsername(meutrampoURL)) {
+    alert('Este nome de usuário não está disponível. Escolha outro.');
+    return;
+  }
+
+  const { error } = await supabase.auth.signUp({
+    email: formDataCadastro.email,
+    password: formDataCadastro.senha,
+    options: {
+      data: {
+        fullName: formDataCadastro.fullName,
+        meutrampoURL: meutrampoURL, // passa o slug gerado para o metadata
       }
-    });
-    if (error) {
-      console.log('ERRO COMPLETO:', error);
-      alert(getErrorMessageCadastro(error));
-    } else {
-      alert('Usuário cadastrado com sucesso!');
-      setActiveTab('login');
     }
-  };
+  });
+
+  if (error) {
+    console.log('ERRO COMPLETO:', error);
+    alert(getErrorMessageCadastro(error));
+  } else {
+    alert('Usuário cadastrado com sucesso!');
+    setActiveTab('login');
+  }
+};
 
   async function handleSubmitLogin(e) {
     e.preventDefault();
@@ -108,6 +122,18 @@ const Login_Cadastro = ({ setToken }) => {
     } catch (error) {
       alert(error.message || error);
     }
+  }
+
+  // Converte o nome digitado em um slug válido para meutrampoURL
+  function gerarMeutrampoURL(nome) {
+    if (!nome) return '';
+    return nome
+      .toLowerCase()
+      .trim()
+      .normalize('NFD')                    // remove acentos
+      .replace(/[\u0300-\u036f]/g, '')     // remove diacríticos
+      .replace(/[^a-z0-9]+/g, '-')         // troca tudo que não é letra/número por hífen
+      .replace(/^-|-$/g, '');              // remove hífens do início/fim
   }
 
   return (
@@ -212,19 +238,23 @@ const Login_Cadastro = ({ setToken }) => {
               <div className="auth-panel">
                 <form className="auth-form" onSubmit={handleSubmitCadastro}>
                   <div className="auth-field">
-                    <label htmlFor="reg-handle" className="auth-label">Escolha seu link</label>
-                    <div className="auth-prefix-group">
-                      <span className="auth-prefix">meutrampo.bio/</span>
-                      <input
-                        id="reg-handle"
-                        className="auth-input auth-input-inline"
-                        placeholder="seunome"
-                        name="fullName"
-                        type="text"
-                        required
-                        onChange={handleChangeCadastro}
-                      />
-                    </div>
+                    <label htmlFor="reg-handle" className="auth-label">Seu nome ou nome da empresa</label>
+                    <input
+                      id="reg-handle"
+                      className="auth-input"
+                      placeholder="Seu nome ou nome da empresa"
+                      name="fullName"
+                      type="text"
+                      required
+                      onChange={handleChangeCadastro}
+                      value={formDataCadastro.fullName}
+                    />
+                    {/* Mostra o slug gerado em tempo real */}
+                    {formDataCadastro.fullName && (
+                      <p className="auth-slug-preview">
+                        Seu link será: <strong>meutrampo.com/portfolio/{gerarMeutrampoURL(formDataCadastro.fullName)}</strong>
+                      </p>
+                    )}
                   </div>
 
                   <div className="auth-field">
@@ -287,7 +317,7 @@ const Login_Cadastro = ({ setToken }) => {
       </main>
 
       <footer className="auth-footer">
-        © 2025 meu trampo — Feito com paixão para impulsionar talentos independentes.
+        © 2026 meu trampo — Feito com paixão para impulsionar talentos independentes.
       </footer>
     </div>
   );
