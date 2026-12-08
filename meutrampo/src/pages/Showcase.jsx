@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 const PORTFOLIOS_DEMO = [
   'ruka-fukagawa',
   'meuportfolio',
-  'aqua-desu',
+  'joaor-matos',
 ];
 
 const Showcase = () => {

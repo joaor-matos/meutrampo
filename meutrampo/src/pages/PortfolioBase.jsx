@@ -90,7 +90,7 @@ const PortfolioBase = () => {
   const PORTFOLIOS_DEMO = [
     'ruka-fukagawa',
     'meuportfolio',
-    'aqua-desu',
+    'joaor-matos',
   ];
 
   const slugAtual = fullName;
