@@ -1,49 +1,33 @@
-import React, { useEffect, useState } from 'react'
-import { Login_Cadastro, Configuracao } from './pages'
-import { Routes, Route } from 'react-router-dom'
-import PortfolioBase from './pages/PortfolioBase'
-import LandingPage from './pages/LandingPage'
+import React, { useEffect, useState } from 'react';
+import { Login_Cadastro, Configuracao } from './pages';
+import { Routes, Route } from 'react-router-dom';
+import PortfolioBase from './pages/PortfolioBase';
+import LandingPage from './pages/LandingPage';
+import Showcase from './pages/Showcase';
 
 const App = () => {
-  const [token, setToken] = useState(false)
+  const [token, setToken] = useState(false);
 
-  // Persistência do token
   useEffect(() => {
-    if(token) {
-      sessionStorage.setItem('token', JSON.stringify(token))
-    }
-  }, [token])
+    if (token) sessionStorage.setItem('token', JSON.stringify(token));
+  }, [token]);
 
-  // Recuperação do token
   useEffect(() => {
-    const storedToken = sessionStorage.getItem('token')
-    if(storedToken) {
-      setToken(JSON.parse(storedToken))
-    }
-  }, [])
+    const storedToken = sessionStorage.getItem('token');
+    if (storedToken) setToken(JSON.parse(storedToken));
+  }, []);
 
   return (
-    <div>
-      <Routes>
-        {/* Rota pública principal */}
-        <Route path="/" element={<Login_Cadastro setToken={setToken} />} />
+    <Routes>
+      <Route path="/" element={<Login_Cadastro setToken={setToken} />} />
+      <Route path="/page" element={<LandingPage />} />
+      <Route path="/portfolio/:fullName" element={<PortfolioBase />} />
+      <Route path="/showcase" element={<Showcase />} />
+      {token && (
+        <Route path="/configuracao" element={<Configuracao token={token} />} />
+      )}
+    </Routes>
+  );
+};
 
-        {/* Rota landing page */}
-        <Route path="/page" element={<LandingPage />} />
-        
-        {/* Rota dinâmica para perfis - DEVE VIR ANTES de rotas específicas */}
-        <Route path="/portfolio/:fullName" element={<PortfolioBase />} />
-        
-        {/* Rotas protegidas */}
-        {token && (
-          <>
-            <Route path="/configuracao" element={<Configuracao token={token} />} />
-          </>
-        )}
-        
-      </Routes>
-    </div>
-  )
-}
-
-export default App
+export default App;

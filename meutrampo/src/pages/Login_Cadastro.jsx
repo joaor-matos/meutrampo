@@ -3,6 +3,7 @@ import '../styles.css';
 import { supabase } from '../assets/client';
 import { useNavigate } from 'react-router-dom';
 
+
 const Login_Cadastro = ({ setToken }) => {
   const navigate = useNavigate();
 

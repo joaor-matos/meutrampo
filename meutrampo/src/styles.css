@@ -1496,11 +1496,11 @@ hr {
 
 .auth-screen {
     position: relative;
-    min-height: 100vh;
+    min-height: 100vh;    /* fallback para navegadores antigos */
+    min-height: 100dvh;   /* dynamic viewport: melhor no mobile */
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 24px 16px;
     background: radial-gradient(circle at 15% 20%, #c95182 0%, #ad3c6e 35%, #882b53 70%, #5d1a38 100%);
     color: #1e293b;
     font-family: 'Plus Jakarta Sans', sans-serif;
@@ -1538,6 +1538,13 @@ hr {
     z-index: 10;
     text-align: center;
     padding: 16px 0;
+}
+
+.auth-brand-wrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
 }
 
 .auth-brand {
@@ -2373,7 +2380,7 @@ hr {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 40px 16px 20px;
+    padding: 10px 16px 20px;
     overflow-x: hidden;
     font-family: 'Plus Jakarta Sans', sans-serif;
 }
@@ -2658,4 +2665,133 @@ hr {
     font-size: 0.85rem;
     color: #64748B;
     margin: 0;
+}
+
+/* ============================================
+   PORTFÓLIO PÚBLICO — TOPBAR
+   ============================================ */
+
+.portfolio-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 4px;
+    position: relative;
+    z-index: 10;
+}
+
+.portfolio-topbar-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.portfolio-topbar-badge img {
+    height: 1.5em;
+    width: auto;
+}
+
+.portfolio-topbar-badge span {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #fce7f0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.portfolio-topbar-share {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.portfolio-topbar-share:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.portfolio-topbar-share:active {
+    transform: scale(0.95);
+}
+
+.portfolio-topbar-share svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* ============================================
+   PORTFÓLIO PÚBLICO — BRAND FOOTER
+   ============================================ */
+
+.portfolio-brand-footer {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+}
+
+.portfolio-brand-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    color: rgba(252, 231, 240, 0.8);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.portfolio-brand-line strong {
+    font-weight: 700;
+    color: #ffffff;
+    text-decoration: underline;
+    text-decoration-color: #f472b6;
+    text-underline-offset: 3px;
+}
+
+.portfolio-brand-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    font-size: 0.68rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.portfolio-brand-cta:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.portfolio-brand-cta svg {
+    width: 12px;
+    height: 12px;
 }

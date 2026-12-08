@@ -400,6 +400,51 @@ const Configuracao = ({ token }) => {
     await persistirOrdem(novos);
   };
 
+  // Salvar link (título e URL) no banco
+  const handleSalvarLink = async (id_link) => {
+    const bloco = blocos.find((b) => b.id_link === id_link);
+    if (!bloco) return;
+
+    const { error } = await supabase
+      .from('blocos')
+      .update({
+        titulo: bloco.titulo || '',
+        url: bloco.url || '',
+      })
+      .eq('id_link', id_link);
+
+    if (error) {
+      alert('Erro ao salvar link: ' + error.message);
+      return;
+    }
+
+    alert('Link salvo com sucesso!');
+  };
+
+const handleConfirmarVideoBloco = async (id_link) => {
+  const bloco = blocos.find((b) => b.id_link === id_link);
+  if (!bloco) return;
+
+  const { error } = await supabase
+    .from('blocos')
+    .update({
+      titulo: bloco.titulo || '',
+      url: bloco.url || '',
+    })
+    .eq('id_link', id_link);
+
+  if (error) {
+    alert('Erro ao salvar vídeo: ' + error.message);
+    return;
+  }
+
+  setBlocos((prev) =>
+    prev.map((b) => (b.id_link === id_link ? { ...b, videoConfirmado: true } : b))
+  );
+
+  alert('Vídeo salvo com sucesso!');
+};
+
   // Ações de Galeria por bloco
   // Upload de imagem para o Storage (bucket 'galeria')
   const uploadImagemGaleria = async (file, id_link) => {
@@ -502,26 +547,7 @@ const Configuracao = ({ token }) => {
     }
   };
 
-  // Confirmar vídeo do bloco
-  const handleConfirmarVideoBloco = async (id_link) => {
-    // Persiste a URL do vídeo no banco
-    const bloco = blocos.find((b) => b.id_link === id_link);
-    if (!bloco) return;
 
-    const { error } = await supabase
-      .from('blocos')
-      .update({ url: bloco.url })
-      .eq('id_link', id_link);
-
-    if (error) {
-      alert('Erro ao salvar vídeo: ' + error.message);
-      return;
-    }
-
-    setBlocos((prev) =>
-      prev.map((b) => (b.id_link === id_link ? { ...b, videoConfirmado: true } : b))
-    );
-  };
 
   // Extrair embed do YouTube
   const getYoutubeEmbedUrl = (url) => {
@@ -665,13 +691,13 @@ const Configuracao = ({ token }) => {
   };
 
   const visualizarPortfolio = () => {
-  if (!perfil.meutrampoURL) {
-    alert('Defina seu meutrampo URL antes de visualizar o portfólio.');
-    return;
-  }
-  // Ajuste o prefixo conforme sua rota real
-  window.open(`/portfolio/${perfil.meutrampoURL}`, '_blank', 'noopener,noreferrer');
-};
+    if (!perfil.meutrampoURL) {
+      alert('Defina seu meutrampo URL antes de visualizar o portfólio.');
+      return;
+    }
+    // Ajuste o prefixo conforme sua rota real
+    window.open(`/portfolio/${perfil.meutrampoURL}`, '_blank', 'noopener,noreferrer');
+  };
 
   return (
     <div className="backgroundConfig">
@@ -998,7 +1024,7 @@ const Configuracao = ({ token }) => {
                         </div>
                         <button
                           className="configLinkBtnConfirm"
-                          onClick={() => alert(`Bloco ${index + 1} salvo com sucesso!`)}
+                          onClick={() => handleSalvarLink(bloco.id_link)}
                           title="Confirmar Link"
                           type="button"
                         >

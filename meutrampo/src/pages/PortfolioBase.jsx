@@ -1,13 +1,16 @@
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import { supabase } from '../assets/client';
 import { useEffect, useState } from 'react';
+import logo from '../assets/logo.png';
 
 const PortfolioBase = () => {
     const { fullName } = useParams();
+    const navigate = useNavigate();
 
     const [perfil, setPerfil] = useState(null);
     const [blocos, setBlocos] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [copiado, setCopiado] = useState(false);
 
     const getYoutubeEmbedUrl = (url) => {
         if (!url) return null;
@@ -25,6 +28,18 @@ const PortfolioBase = () => {
         return { bg: '#1e293b', texto: '#FFFFFF' };
     };
 
+    // Compartilhar: copia o link público
+    const handleCopiarLink = async () => {
+        const linkPublico = `https://meutrampo-brown.vercel.app/portfolio/${perfil.meutrampoURL}`;
+        try {
+            await navigator.clipboard.writeText(linkPublico);
+            setCopiado(true);
+            setTimeout(() => setCopiado(false), 2000);
+        } catch (err) {
+            window.prompt('Copie o link do portfólio:', linkPublico);
+        }
+    };
+
     useEffect(() => {
         const fetchPerfil = async () => {
             try {
@@ -32,8 +47,7 @@ const PortfolioBase = () => {
                     .from('profiles')
                     .select(`
             id, fullname, biografia, meutrampoURL, avatar_url,
-            cor_fundo1, cor_fundo2, cor_fundo3, cor_primaria, cor_secundaria
-          `)
+            cor_fundo1, cor_fundo2, cor_fundo3, cor_primaria, cor_secundaria`)
                     .eq('meutrampoURL', fullName)
                     .single();
 
@@ -69,6 +83,34 @@ const PortfolioBase = () => {
         if (fullName) fetchPerfil();
     }, [fullName]);
 
+    useEffect(() => {
+  // Só executa se o modo showcase estiver ativo
+  if (sessionStorage.getItem('showcaseAtivo') !== 'true') return;
+
+  const PORTFOLIOS_DEMO = [
+    'ruka-fukagawa',
+    'meuportfolio',
+    'aqua-desu',
+  ];
+
+  const slugAtual = fullName;
+  const indiceAtual = PORTFOLIOS_DEMO.indexOf(slugAtual);
+
+  // Se o portfólio atual não está na lista, sai do modo
+  if (indiceAtual === -1) {
+    sessionStorage.removeItem('showcaseAtivo');
+    return;
+  }
+
+  // Agenda a próxima troca
+  const timer = setTimeout(() => {
+    const proximo = PORTFOLIOS_DEMO[(indiceAtual + 1) % PORTFOLIOS_DEMO.length];
+    window.location.href = `/portfolio/${proximo}`;
+  }, 10000); // 10 segundos
+
+  return () => clearTimeout(timer);
+}, [fullName]);
+
     if (loading) {
         return (
             <div className="loading-screen">
@@ -100,6 +142,8 @@ const PortfolioBase = () => {
 
     const corPrim = resolveCorPrimaria(perfil.cor_primaria);
 
+    
+
     return (
         <div
             className="portfolio-screen"
@@ -109,7 +153,37 @@ const PortfolioBase = () => {
         >
             <div className="portfolio-content">
 
-                {/* Perfil */}
+                {/* ===== TOPBAR ===== */}
+                <header className="portfolio-topbar">
+                    <div className="portfolio-topbar-badge">
+                        <img src={logo} alt="Logo Meu Trampo" />
+                        <span>FEITO COM MEUTRAMPO</span>
+                    </div>
+
+                    <button
+                        type="button"
+                        className="portfolio-topbar-share"
+                        onClick={handleCopiarLink}
+                        aria-label="Copiar link do portfólio"
+                        title={copiado ? 'Link copiado!' : 'Copiar link do portfólio'}
+                    >
+                        {copiado ? (
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                                <path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
+                        ) : (
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                                <path
+                                    d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                />
+                            </svg>
+                        )}
+                    </button>
+                </header>
+
+                {/* ===== PERFIL ===== */}
                 <div className="portfolio-profile">
                     <div className="portfolio-avatar" style={{ background: corPrim.bg, color: corPrim.texto }}>
                         {perfil.avatar_url ? (
@@ -129,7 +203,7 @@ const PortfolioBase = () => {
                     </p>
                 </div>
 
-                {/* Blocos */}
+                {/* ===== BLOCOS ===== */}
                 <div className="portfolio-blocks">
                     {blocos.length === 0 ? (
                         <div className="portfolio-placeholder">
@@ -137,7 +211,6 @@ const PortfolioBase = () => {
                         </div>
                     ) : (
                         blocos.map((bloco) => {
-                            // LINK
                             if (bloco.tipo === 'link') {
                                 return (
                                     <a
@@ -162,7 +235,6 @@ const PortfolioBase = () => {
                                 );
                             }
 
-                            // GALERIA
                             if (bloco.tipo === 'galeria') {
                                 const imagens = bloco.galeria_imagens || [];
                                 return (
@@ -187,7 +259,6 @@ const PortfolioBase = () => {
                                 );
                             }
 
-                            // VÍDEO
                             if (bloco.tipo === 'video') {
                                 const embedUrl = getYoutubeEmbedUrl(bloco.url);
                                 return (
@@ -220,8 +291,29 @@ const PortfolioBase = () => {
                         })
                     )}
                 </div>
+
+                {/* ===== BRAND FOOTER ===== */}
+                <footer className="portfolio-brand-footer">
+                    <div className="portfolio-brand-line">
+                        <span>Crie seu portfólio compacto em</span>
+                        <strong>meutrampo.com</strong>
+                    </div>
+
+                    <button
+                        type="button"
+                        className="portfolio-brand-cta"
+                        onClick={() => navigate('/')}
+                    >
+                        <span>Criar o meu grátis</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <path d="M14 5l7 7m0 0l-7 7m7-7H3" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                    </button>
+                </footer>
+
             </div>
 
+            {/* ===== COPYRIGHT ===== */}
             <footer className="portfolio-footer">
                 © 2026 meu trampo
             </footer>
