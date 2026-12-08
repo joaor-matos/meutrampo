@@ -5,6 +5,7 @@ const PORTFOLIOS_DEMO = [
   'ruka-fukagawa',
   'meuportfolio',
   'joaor-matos',
+  'marcos-fotografo',
 ];
 
 const Showcase = () => {

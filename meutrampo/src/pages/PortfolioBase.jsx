@@ -91,6 +91,7 @@ const PortfolioBase = () => {
     'ruka-fukagawa',
     'meuportfolio',
     'joaor-matos',
+    'marcos-fotografo',
   ];
 
   const slugAtual = fullName;
